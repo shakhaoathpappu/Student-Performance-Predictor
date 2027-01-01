@@ -63,4 +63,4 @@ def delete_prediction(record_id: int):
     deleted = cursor.rowcount > 0
     conn.commit()
     conn.close()
-    return deleted
+    return deleted   # ....
