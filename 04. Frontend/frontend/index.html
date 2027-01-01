@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Performance Predictor</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 Student Performance Predictor</h1>
+            <p>End-to-End ML Web App (FastAPI + SQLite + Scikit-learn)</p>
+        </header>
+
+        <section class="card">
+            <h2>Enter Student Details</h2>
+            <form id="predictForm">
+                <div class="form-group">
+                    <label for="student_name">Student Name</label>
+                    <input type="text" id="student_name" placeholder="e.g., Rahim Ahmed" required />
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="study_hours">Study Hours / Day (0-24)</label>
+                        <input type="number" id="study_hours" step="0.1" min="0" max="24" placeholder="e.g., 5.5" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="attendance">Attendance % (0-100)</label>
+                        <input type="number" id="attendance" step="0.1" min="0" max="100" placeholder="e.g., 85" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="previous_score">Previous Score (0-100)</label>
+                        <input type="number" id="previous_score" step="0.1" min="0" max="100" placeholder="e.g., 72" required />
+                    </div>
+                </div>
+
+                <button type="submit" id="submitBtn">Predict & Save</button>
+            </form>
+
+            <div id="resultBox" class="result-box hidden"></div>
+        </section>
+
+        <section class="card">
+            <h2>Prediction History</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Study (h)</th>
+                            <th>Attendance (%)</th>
+                            <th>Prev Score</th>
+                            <th>Predicted</th>
+                            <th>Risk Level</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyBody">
+                        <tr><td colspan="8" style="text-align:center;">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
